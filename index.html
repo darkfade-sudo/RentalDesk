@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>RentalDesk</title>
+<style>
+:root {
+--bg: #0f172a;
+--card: #1e293b;
+--text: #f8fafc;
+--muted: #94a3b8;
+--border: #334155;
+--primary: #3b82f6;
+--primary-hover: #2563eb;
+--success: #22c55e;
+--danger: #ef4444;
+--warning: #f59e0b;
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: Arial, sans-serif;
+}
+body {
+background: var(--bg);
+color: var(--text);
+display: flex;
+height: 100vh;
+overflow: hidden;
+}
+aside {
+width: 260px;
+background: var(--card);
+border-right: 1px solid var(--border);
+display: flex;
+flex-direction: column;
+}
+.brand {
+padding: 20px;
+font-size: 20px;
+font-weight: bold;
+border-bottom: 1px solid var(--border);
+}
+.nav-list {
+list-style: none;
+padding: 10px;
+overflow-y: auto;
+flex: 1;
+}
+.nav-item {
+padding: 12px 15px;
+border-radius: 6px;
+cursor: pointer;
+margin-bottom: 5px;
+color: var(--muted);
+font-size: 14px;
+}
+.nav-item:hover, .nav-item.active {
+background: var(--primary);
+color: white;
+}
+main {
+flex: 1;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+}
+header {
+height: 60px;
+border-bottom: 1px solid var(--border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 20px;
+background: var(--card);
+}
+.content-area {
+flex: 1;
+overflow-y: auto;
+padding: 20px;
+}
+.card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 20px;
+margin-bottom: 20px;
+}
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 20px;
+}
+.grid-4 {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 20px;
+}
+.stat-card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 8px;
+padding: 20px;
+}
+.stat-title {
+color: var(--muted);
+font-size: 14px;
+margin-bottom: 8px;
+}
+.stat-value {
+font-size: 24px;
+font-weight: bold;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 10px;
+}
+th, td {
+padding: 12px;
+text-align: left;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+}
+th {
+color: var(--muted);
+cursor: pointer;
+}
+tr:hover {
+background: rgba(255,255,255,0.02);
+}
+button {
+background: var(--primary);
+color: white;
+border: none;
+padding: 8px 16px;
+border-radius: 6px;
+cursor: pointer;
+font-size: 14px;
+}
+button:hover {
+background: var(--primary-hover);
+}
+button.danger {
+background: var(--danger);
+}
+button.secondary {
+background: transparent;
+border: 1px solid var(--border);
+color: var(--text);
+}
+input, select, textarea {
+width: 100%;
+padding: 10px;
+background: var(--bg);
+border: 1px solid var(--border);
+border-radius: 6px;
+color: var(--text);
+margin-top: 5px;
+margin-bottom: 15px;
+}
+label {
+font-size: 13px;
+color: var(--muted);
+}
+.modal-backdrop {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.7);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 1000;
+}
+.modal {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 8px;
+width: 500px;
+max-width: 90%;
+max-height: 90vh;
+display: flex;
+flex-direction: column;
+}
+.modal-header {
+padding: 15px 20px;
+border-bottom: 1px solid var(--border);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.modal-body {
+padding: 20px;
+overflow-y: auto;
+flex: 1;
+}
+.modal-footer {
+padding: 15px 20px;
+border-top: 1px solid var(--border);
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+}
+.toast-container {
+position: fixed;
+bottom: 20px;
+right: 20px;
+z-index: 2000;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.toast {
+background: var(--card);
+border: 1px solid var(--border);
+padding: 12px 20px;
+border-radius: 6px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+font-size: 14px;
+}
+.badge {
+padding: 4px 8px;
+border-radius: 4px;
+font-size: 11px;
+font-weight: bold;
+}
+.badge-success { background: rgba(34,197,94,0.2); color: var(--success); }
+.badge-danger { background: rgba(239,68,68,0.2); color: var(--danger); }
+.badge-warning { background: rgba(245,158,11,0.2); color: var(--warning); }
+.flex-row {
+display: flex;
+gap: 10px;
+align-items: center;
+}
+.toolbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+.search-input {
+width: 250px;
+margin: 0;
+}
+canvas {
+width: 100%;
+height: 250px;
+background: var(--bg);
+border-radius: 6px;
+margin-top: 15px;
+}
+@media print {
+body * {
+visibility: hidden;
+}
+#print-section, #print-section * {
+visibility: visible;
+}
+#print-section {
+position: absolute;
+left: 0;
+top: 0;
+width: 100%;
+background: white;
+color: black;
+}
+}
+</style>
+</head>
+<body>
+<aside>
+<div class="brand">RentalDesk</div>
+<ul class="nav-list" id="nav-list"></ul>
+</aside>
+<main>
+<header>
+<div id="page-title">Dashboard</div>
+<div class="flex-row">
+<button class="secondary" onclick="exportData()">Export JSON</button>
+<button class="secondary" onclick="importDataTrigger()">Import JSON</button>
+<button class="danger" onclick="resetData()">Reset</button>
+</div>
+</header>
+<div class="content-area" id="content-area"></div>
+</main>
+<div class="toast-container" id="toast-container"></div>
+<input type="file" id="import-file" style="display:none" onchange="importDataProcess(event)">
+<script>
+var db = {
+properties: [],
+units: [],
+tenants: [],
+leases: [],
+payments: [],
+expenses: [],
+settings: { currency: "$" }
+};
+function saveStore() {
+localStorage.setItem("rentaldesk_db", JSON.stringify(db));
+}
+function loadStore() {
+var data = localStorage.getItem("rentaldesk_db");
+if (data) {
+db = JSON.parse(data);
+} else {
+seedData();
+}
+}
+function seedData() {
+db.properties = [
+{ id: "p1", name: "Sunset Heights", address: "123 Sunset Blvd" },
+{ id: "p2", name: "Oak Tree Apartments", address: "456 Oak Rd" }
+];
+db.units = [
+{ id: "u1", propertyId: "p1", name: "Unit 101", rent: 1200, status: "occupied" },
+{ id: "u2", propertyId: "p1", name: "Unit 102", rent: 1200, status: "occupied" },
+{ id: "u3", propertyId: "p1", name: "Unit 103", rent: 1300, status: "occupied" },
+{ id: "u4", propertyId: "p1", name: "Unit 104", rent: 1300, status: "occupied" },
+{ id: "u5", propertyId: "p1", name: "Unit 105", rent: 1400, status: "vacant" },
+{ id: "u6", propertyId: "p2", name: "Apt 1", rent: 900, status: "occupied" },
+{ id: "u7", propertyId: "p2", name: "Apt 2", rent: 950, status: "occupied" },
+{ id: "u8", propertyId: "p2", name: "Apt 3", rent: 950, status: "occupied" },
+{ id: "u9", propertyId: "p2", name: "Apt 4", rent: 1000, status: "occupied" },
+{ id: "u10", propertyId: "p2", name: "Apt 5", rent: 1000, status: "vacant" }
+];
+db.tenants = [
+{ id: "t1", name: "Alice Smith", phone: "555-0101", idNumber: "ID1001", moveIn: "2023-01-01" },
+{ id: "t2", name: "Bob Jones", phone: "555-0102", idNumber: "ID1002", moveIn: "2023-02-01" },
+{ id: "t3", name: "Charlie Brown", phone: "555-0103", idNumber: "ID1003", moveIn: "2023-03-01" },
+{ id: "t4", name: "Diana Prince", phone: "555-0104", idNumber: "ID1004", moveIn: "2023-04-01" },
+{ id: "t5", name: "Evan Wright", phone: "555-0105", idNumber: "ID1005", moveIn: "2023-05-01" },
+{ id: "t6", name: "Fiona Gallagher", phone: "555-0106", idNumber: "ID1006", moveIn: "2023-06-01" },
+{ id: "t7", name: "George Clark", phone: "555-0107", idNumber: "ID1007", moveIn: "2023-07-01" },
+{ id: "t8", name: "Hannah Abbott", phone: "555-0108", idNumber: "ID1008", moveIn: "2023-08-01" }
+];
+db.leases = [
+{ id: "l1", tenantId: "t1", unitId: "u1", rent: 1200, deposit: 1200, start: "2023-01-01", end: "2024-01-01" },
+{ id: "l2", tenantId: "t2", unitId: "u2", rent: 1200, deposit: 1200, start: "2023-02-01", end: "2024-02-01" },
+{ id: "l3", tenantId: "t3", unitId: "u3", rent: 1300, deposit: 1300, start: "2023-03-01", end: "2024-03-01" },
+{ id: "l4", tenantId: "t4", unitId: "u4", rent: 1300, deposit: 1300, start: "2023-04-01", end: "2024-04-01" },
+{ id: "l5", tenantId: "t5", unitId: "u6", rent: 900, deposit: 900, start: "2023-05-01", end: "2024-05-01" },
+{ id: "l6", tenantId: "t6", unitId: "u7", rent: 950, deposit: 950, start: "2023-06-01", end: "2024-06-01" },
+{ id: "l7", tenantId: "t7", unitId: "u8", rent: 950, deposit: 950, start: "2023-07-01", end: "2024-07-01" },
+{ id: "l8", tenantId: "t8", unitId: "u9", rent: 1000, deposit: 1000, start: "2023-08-01", end: "2024-08-01" }
+];
+db.payments = [
+{ id: "pay1", tenantId: "t1", amount: 1200, date: "2023-10-01", method: "bank", month: "2023-10" },
+{ id: "pay2", tenantId: "t2", amount: 1200, date: "2023-10-02", method: "cash", month: "2023-10" },
+{ id: "pay3", tenantId: "t3", amount: 1300, date: "2023-10-03", method: "mobile money", month: "2023-10" },
+{ id: "pay4", tenantId: "t4", amount: 1000, date: "2023-10-05", method: "bank", month: "2023-10" },
+{ id: "pay5", tenantId: "t5", amount: 900, date: "2023-10-01", method: "cash", month: "2023-10" },
+{ id: "pay6", tenantId: "t6", amount: 950, date: "2023-10-02", method: "bank", month: "2023-10" },
+{ id: "pay7", tenantId: "t1", amount: 1200, date: "2023-11-01", method: "bank", month: "2023-11" },
+{ id: "pay8", tenantId: "t2", amount: 600, date: "2023-11-05", method: "cash", month: "2023-11" },
+{ id: "pay9", tenantId: "t3", amount: 1300, date: "2023-11-01", method: "mobile money", month: "2023-11" },
+{ id: "pay10", tenantId: "t5", amount: 900, date: "2023-11-02", method: "cash", month: "2023-11" },
+{ id: "pay11", tenantId: "t1", amount: 1200, date: "2023-12-01", method: "bank", month: "2023-12" },
+{ id: "pay12", tenantId: "t2", amount: 1200, date: "2023-12-02", method: "cash", month: "2023-12" },
+{ id: "pay13", tenantId: "t3", amount: 1300, date: "2023-12-03", method: "mobile money", month: "2023-12" }
+];
+db.expenses = [
+{ id: "e1", propertyId: "p1", description: "Roof repair", amount: 450, date: "2023-10-15" },
+{ id: "e2", propertyId: "p2", description: "Plumbing fix", amount: 200, date: "2023-11-10" },
+{ id: "e3", propertyId: "p1", description: "Painting hallway", amount: 300, date: "2023-12-05" }
+];
+saveStore();
+}
+function addRecord(coll, item) {
+item.id = "id_" + Math.random().toString(36).substring(2, 9);
+db[coll].push(item);
+saveStore();
+showToast("Record added successfully");
+return item;
+}
+function updateRecord(coll, item) {
+var list = db[coll];
+for (var i = 0; i < list.length; i++) {
+if (list[i].id === item.id) {
+db[coll][i] = item;
+saveStore();
+showToast("Record updated successfully");
+return;
+}
+}
+}
+function removeRecord(coll, id) {
+db[coll] = db[coll].filter(function(x) { return x.id !== id; });
+saveStore();
+showToast("Record deleted");
+}
+function getRecords(coll) {
+return db[coll];
+}
+function showToast(msg) {
+var container = document.getElementById("toast-container");
+var toast = document.createElement("div");
+toast.className = "toast";
+toast.textContent = msg;
+container.appendChild(toast);
+setTimeout(function() {
+container.removeChild(toast);
+}, 3000);
+}
+function showModal(title, bodyEl, onSave) {
+var backdrop = document.createElement("div");
+backdrop.className = "modal-backdrop";
+var modal = document.createElement("div");
+modal.className = "modal";
+var header = document.createElement("div");
+header.className = "modal-header";
+var h3 = document.createElement("h3");
+h3.textContent = title;
+var closeBtn = document.createElement("button");
+closeBtn.className = "secondary";
+closeBtn.textContent = "X";
+closeBtn.onclick = function() {
+document.body.removeChild(backdrop);
+};
+header.appendChild(h3);
+header.appendChild(closeBtn);
+modal.appendChild(header);
+var body = document.createElement("div");
+body.className = "modal-body";
+body.appendChild(bodyEl);
+modal.appendChild(body);
+if (onSave) {
+var footer = document.createElement("div");
+footer.className = "modal-footer";
+var cancelBtn = document.createElement("button");
+cancelBtn.className = "secondary";
+cancelBtn.textContent = "Cancel";
+cancelBtn.onclick = function() {
+document.body.removeChild(backdrop);
+};
+var saveBtn = document.createElement("button");
+saveBtn.textContent = "Save";
+saveBtn.onclick = function() {
+if (onSave() !== false) {
+document.body.removeChild(backdrop);
+}
+};
+footer.appendChild(cancelBtn);
+footer.appendChild(saveBtn);
+modal.appendChild(footer);
+}
+backdrop.appendChild(modal);
+document.body.appendChild(backdrop);
+}
+function showConfirm(msg, onConfirm) {
+var body = document.createElement("div");
+var p = document.createElement("p");
+p.textContent = msg;
+body.appendChild(p);
+showModal("Confirm Action", body, function() {
+onConfirm();
+});
+}
+function formatMoney(amount) {
+return db.settings.currency + Number(amount).toFixed(2);
+}
+function formatDate(dateStr) {
+if (!dateStr) return "";
+var d = new Date(dateStr);
+return d.toLocaleDateString();
+}
+function buildTable(headers, rows) {
+var table = document.createElement("table");
+var thead = document.createElement("thead");
+var trHead = document.createElement("tr");
+headers.forEach(function(h) {
+var th = document.createElement("th");
+th.textContent = h;
+trHead.appendChild(th);
+});
+thead.appendChild(trHead);
+table.appendChild(thead);
+var tbody = document.createElement("tbody");
+rows.forEach(function(rData) {
+var tr = document.createElement("tr");
+rData.forEach(function(cell) {
+var td = document.createElement("td");
+if (cell instanceof HTMLElement) {
+td.appendChild(cell);
+} else {
+td.textContent = cell;
+}
+tr.appendChild(td);
+});
+tbody.appendChild(tr);
+});
+table.appendChild(tbody);
+return table;
+}
+function renderProperties() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var toolbar = document.createElement("div");
+toolbar.className = "toolbar";
+var title = document.createElement("h2");
+title.textContent = "Properties & Units";
+var addBtn = document.createElement("button");
+addBtn.textContent = "Add Property";
+addBtn.onclick = function() { openPropertyModal(); };
+toolbar.appendChild(title);
+toolbar.appendChild(addBtn);
+area.appendChild(toolbar);
+db.properties.forEach(function(prop) {
+var card = document.createElement("div");
+card.className = "card";
+var header = document.createElement("div");
+header.className = "toolbar";
+var h3 = document.createElement("h3");
+h3.textContent = prop.name + " (" + prop.address + ")";
+var actions = document.createElement("div");
+actions.className = "flex-row";
+var editBtn = document.createElement("button");
+editBtn.className = "secondary";
+editBtn.textContent = "Edit";
+editBtn.onclick = function() { openPropertyModal(prop); };
+var delBtn = document.createElement("button");
+delBtn.className = "danger";
+delBtn.textContent = "Delete";
+delBtn.onclick = function() {
+showConfirm("Delete property and its units?", function() {
+db.units = db.units.filter(function(u) { return u.propertyId !== prop.id; });
+removeRecord("properties", prop.id);
+renderProperties();
+});
+};
+var addUnitBtn = document.createElement("button");
+addUnitBtn.textContent = "Add Unit";
+addUnitBtn.onclick = function() { openUnitModal(prop.id); };
+actions.appendChild(editBtn);
+actions.appendChild(delBtn);
+actions.appendChild(addUnitBtn);
+header.appendChild(h3);
+header.appendChild(actions);
+card.appendChild(header);
+var units = db.units.filter(function(u) { return u.propertyId === prop.id; });
+var totalUnits = units.length;
+var occUnits = units.filter(function(u) { return u.status === "occupied"; }).length;
+var rate = totalUnits > 0 ? Math.round((occUnits / totalUnits) * 100) : 0;
+var pStat = document.createElement("p");
+pStat.textContent = "Occupancy: " + rate + "% (" + occUnits + "/" + totalUnits + " units occupied)";
+pStat.style.marginBottom = "15px";
+pStat.style.color = "var(--muted)";
+card.appendChild(pStat);
+var uHeaders = ["Unit", "Rent", "Status", "Actions"];
+var uRows = units.map(function(u) {
+var badge = document.createElement("span");
+badge.className = "badge " + (u.status === "occupied" ? "badge-success" : "badge-warning");
+badge.textContent = u.status;
+var uActions = document.createElement("div");
+uActions.className = "flex-row";
+var uEdit = document.createElement("button");
+uEdit.className = "secondary";
+uEdit.textContent = "Edit";
+uEdit.onclick = function() { openUnitModal(prop.id, u); };
+var uDel = document.createElement("button");
+uDel.className = "danger";
+uDel.textContent = "Delete";
+uDel.onclick = function() {
+showConfirm("Delete unit?", function() {
+removeRecord("units", u.id);
+renderProperties();
+});
+};
+uActions.appendChild(uEdit);
+uActions.appendChild(uDel);
+return [u.name, formatMoney(u.rent), badge, uActions];
+});
+card.appendChild(buildTable(uHeaders, uRows));
+area.appendChild(card);
+});
+}
+function openPropertyModal(prop) {
+var body = document.createElement("div");
+var nameInput = document.createElement("input");
+nameInput.value = prop ? prop.name : "";
+var addrInput = document.createElement("input");
+addrInput.value = prop ? prop.address : "";
+body.appendChild(document.createTextNode("Property Name"));
+body.appendChild(nameInput);
+body.appendChild(document.createTextNode("Address"));
+body.appendChild(addrInput);
+showModal(prop ? "Edit Property" : "Add Property", body, function() {
+if (!nameInput.value) return;
+if (prop) {
+prop.name = nameInput.value;
+prop.address = addrInput.value;
+updateRecord("properties", prop);
+} else {
+addRecord("properties", { name: nameInput.value, address: addrInput.value });
+}
+renderProperties();
+});
+}
+function openUnitModal(propertyId, unit) {
+var body = document.createElement("div");
+var nameInput = document.createElement("input");
+nameInput.value = unit ? unit.name : "";
+var rentInput = document.createElement("input");
+rentInput.type = "number";
+rentInput.value = unit ? unit.rent : "";
+var statusSelect = document.createElement("select");
+["vacant", "occupied"].forEach(function(s) {
+var opt = document.createElement("option");
+opt.value = s;
+opt.textContent = s;
+if (unit && unit.status === s) opt.selected = true;
+statusSelect.appendChild(opt);
+});
+body.appendChild(document.createTextNode("Unit Name"));
+body.appendChild(nameInput);
+body.appendChild(document.createTextNode("Rent Amount"));
+body.appendChild(rentInput);
+body.appendChild(document.createTextNode("Status"));
+body.appendChild(statusSelect);
+showModal(unit ? "Edit Unit" : "Add Unit", body, function() {
+if (!nameInput.value) return;
+if (unit) {
+unit.name = nameInput.value;
+unit.rent = Number(rentInput.value);
+unit.status = statusSelect.value;
+updateRecord("units", unit);
+} else {
+addRecord("units", { propertyId: propertyId, name: nameInput.value, rent: Number(rentInput.value), status: statusSelect.value });
+}
+renderProperties();
+});
+}
+function renderTenants() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var toolbar = document.createElement("div");
+toolbar.className = "toolbar";
+var title = document.createElement("h2");
+title.textContent = "Tenants";
+var right = document.createElement("div");
+right.className = "flex-row";
+var search = document.createElement("input");
+search.className = "search-input";
+search.placeholder = "Search tenant...";
+search.oninput = function() { loadTenantTable(search.value); };
+var addBtn = document.createElement("button");
+addBtn.textContent = "Add Tenant";
+addBtn.onclick = function() { openTenantModal(); };
+right.appendChild(search);
+right.appendChild(addBtn);
+toolbar.appendChild(title);
+toolbar.appendChild(right);
+area.appendChild(toolbar);
+var tableContainer = document.createElement("div");
+tableContainer.id = "tenant-table-container";
+area.appendChild(tableContainer);
+loadTenantTable("");
+}
+function loadTenantTable(query) {
+var container = document.getElementById("tenant-table-container");
+container.innerHTML = "";
+var filtered = db.tenants.filter(function(t) {
+return t.name.toLowerCase().includes(query.toLowerCase()) || t.phone.includes(query);
+});
+var headers = ["Name", "Phone", "ID Number", "Move-In", "Unit", "Actions"];
+var rows = filtered.map(function(t) {
+var lease = db.leases.find(function(l) { return l.tenantId === t.id; });
+var unitName = "None";
+if (lease) {
+var unit = db.units.find(function(u) { return u.id === lease.unitId; });
+if (unit) unitName = unit.name;
+}
+var actions = document.createElement("div");
+actions.className = "flex-row";
+var profileBtn = document.createElement("button");
+profileBtn.textContent = "Profile";
+profileBtn.onclick = function() { openTenantProfile(t); };
+var editBtn = document.createElement("button");
+editBtn.className = "secondary";
+editBtn.textContent = "Edit";
+editBtn.onclick = function() { openTenantModal(t); };
+var delBtn = document.createElement("button");
+delBtn.className = "danger";
+delBtn.textContent = "Delete";
+delBtn.onclick = function() {
+showConfirm("Delete tenant?", function() {
+db.leases = db.leases.filter(function(l) { return l.tenantId !== t.id; });
+removeRecord("tenants", t.id);
+renderTenants();
+});
+};
+actions.appendChild(profileBtn);
+actions.appendChild(editBtn);
+actions.appendChild(delBtn);
+return [t.name, t.phone, t.idNumber, formatDate(t.moveIn), unitName, actions];
+});
+container.appendChild(buildTable(headers, rows));
+}
+function openTenantModal(tenant) {
+var body = document.createElement("div");
+var nameInput = document.createElement("input");
+nameInput.value = tenant ? tenant.name : "";
+var phoneInput = document.createElement("input");
+phoneInput.value = tenant ? tenant.phone : "";
+var idInput = document.createElement("input");
+idInput.value = tenant ? tenant.idNumber : "";
+var moveInput = document.createElement("input");
+moveInput.type = "date";
+moveInput.value = tenant ? tenant.moveIn : "";
+body.appendChild(document.createTextNode("Full Name"));
+body.appendChild(nameInput);
+body.appendChild(document.createTextNode("Phone"));
+body.appendChild(phoneInput);
+body.appendChild(document.createTextNode("ID Number"));
+body.appendChild(idInput);
+body.appendChild(document.createTextNode("Move-In Date"));
+body.appendChild(moveInput);
+showModal(tenant ? "Edit Tenant" : "Add Tenant", body, function() {
+if (!nameInput.value) return;
+if (tenant) {
+tenant.name = nameInput.value;
+tenant.phone = phoneInput.value;
+tenant.idNumber = idInput.value;
+tenant.moveIn = moveInput.value;
+updateRecord("tenants", tenant);
+} else {
+addRecord("tenants", { name: nameInput.value, phone: phoneInput.value, idNumber: idInput.value, moveIn: moveInput.value });
+}
+renderTenants();
+});
+}
+function openTenantProfile(tenant) {
+var body = document.createElement("div");
+var info = document.createElement("div");
+info.className = "card";
+var h4 = document.createElement("h4");
+h4.textContent = "Contact Info";
+var p1 = document.createElement("p");
+p1.textContent = "Phone: " + tenant.phone;
+var p2 = document.createElement("p");
+p2.textContent = "ID: " + tenant.idNumber;
+var p3 = document.createElement("p");
+p3.textContent = "Move-In: " + formatDate(tenant.moveIn);
+info.appendChild(h4);
+info.appendChild(p1);
+info.appendChild(p2);
+info.appendChild(p3);
+body.appendChild(info);
+var lease = db.leases.find(function(l) { return l.tenantId === tenant.id; });
+var leaseCard = document.createElement("div");
+leaseCard.className = "card";
+var lh4 = document.createElement("h4");
+lh4.textContent = "Lease Details";
+leaseCard.appendChild(lh4);
+if (lease) {
+var unit = db.units.find(function(u) { return u.id === lease.unitId; });
+var lp1 = document.createElement("p");
+lp1.textContent = "Unit: " + (unit ? unit.name : "Unknown");
+var lp2 = document.createElement("p");
+lp2.textContent = "Monthly Rent: " + formatMoney(lease.rent);
+var lp3 = document.createElement("p");
+lp3.textContent = "Deposit: " + formatMoney(lease.deposit);
+var lp4 = document.createElement("p");
+lp4.textContent = "Term: " + formatDate(lease.start) + " to " + formatDate(lease.end);
+leaseCard.appendChild(lp1);
+leaseCard.appendChild(lp2);
+leaseCard.appendChild(lp3);
+leaseCard.appendChild(lp4);
+} else {
+var noLease = document.createElement("p");
+noLease.textContent = "No active lease assigned.";
+leaseCard.appendChild(noLease);
+}
+body.appendChild(leaseCard);
+var payCard = document.createElement("div");
+payCard.className = "card";
+var ph4 = document.createElement("h4");
+ph4.textContent = "Payment History";
+payCard.appendChild(ph4);
+var tenantPays = db.payments.filter(function(p) { return p.tenantId === tenant.id; });
+var pHeaders = ["Date", "Month", "Amount", "Method"];
+var pRows = tenantPays.map(function(p) {
+return [formatDate(p.date), p.month, formatMoney(p.amount), p.method];
+});
+payCard.appendChild(buildTable(pHeaders, pRows));
+body.appendChild(payCard);
+showModal("Tenant Profile: " + tenant.name, body);
+}
+function renderLeases() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var toolbar = document.createElement("div");
+toolbar.className = "toolbar";
+var title = document.createElement("h2");
+title.textContent = "Leases";
+var addBtn = document.createElement("button");
+addBtn.textContent = "Assign Lease";
+addBtn.onclick = function() { openLeaseModal(); };
+toolbar.appendChild(title);
+toolbar.appendChild(addBtn);
+area.appendChild(toolbar);
+var headers = ["Tenant", "Unit", "Rent", "Deposit", "Start", "End", "Actions"];
+var rows = db.leases.map(function(l) {
+var tenant = db.tenants.find(function(t) { return t.id === l.tenantId; });
+var unit = db.units.find(function(u) { return u.id === l.unitId; });
+var actions = document.createElement("div");
+actions.className = "flex-row";
+var endBtn = document.createElement("button");
+endBtn.className = "danger";
+endBtn.textContent = "End Lease";
+endBtn.onclick = function() {
+showConfirm("End this lease and make unit vacant?", function() {
+if (unit) {
+unit.status = "vacant";
+updateRecord("units", unit);
+}
+removeRecord("leases", l.id);
+renderLeases();
+});
+};
+actions.appendChild(endBtn);
+return [
+tenant ? tenant.name : "Unknown",
+unit ? unit.name : "Unknown",
+formatMoney(l.rent),
+formatMoney(l.deposit),
+formatDate(l.start),
+formatDate(l.end),
+actions
+];
+});
+area.appendChild(buildTable(headers, rows));
+}
+function openLeaseModal() {
+var body = document.createElement("div");
+var tenantSelect = document.createElement("select");
+db.tenants.forEach(function(t) {
+var opt = document.createElement("option");
+opt.value = t.id;
+opt.textContent = t.name;
+tenantSelect.appendChild(opt);
+});
+var unitSelect = document.createElement("select");
+var vacantUnits = db.units.filter(function(u) { return u.status === "vacant"; });
+vacantUnits.forEach(function(u) {
+var opt = document.createElement("option");
+opt.value = u.id;
+opt.textContent = u.name + " (" + formatMoney(u.rent) + ")";
+unitSelect.appendChild(opt);
+});
+unitSelect.onchange = function() {
+var selUnit = db.units.find(function(u) { return u.id === unitSelect.value; });
+if (selUnit) {
+rentInput.value = selUnit.rent;
+depositInput.value = selUnit.rent;
+}
+};
+var rentInput = document.createElement("input");
+rentInput.type = "number";
+if (vacantUnits.length > 0) rentInput.value = vacantUnits[0].rent;
+var depositInput = document.createElement("input");
+depositInput.type = "number";
+if (vacantUnits.length > 0) depositInput.value = vacantUnits[0].rent;
+var startInput = document.createElement("input");
+startInput.type = "date";
+startInput.value = new Date().toISOString().split("T")[0];
+var endInput = document.createElement("input");
+endInput.type = "date";
+var d = new Date();
+d.setFullYear(d.getFullYear() + 1);
+endInput.value = d.toISOString().split("T")[0];
+body.appendChild(document.createTextNode("Tenant"));
+body.appendChild(tenantSelect);
+body.appendChild(document.createTextNode("Vacant Unit"));
+body.appendChild(unitSelect);
+body.appendChild(document.createTextNode("Monthly Rent"));
+body.appendChild(rentInput);
+body.appendChild(document.createTextNode("Deposit"));
+body.appendChild(depositInput);
+body.appendChild(document.createTextNode("Start Date"));
+body.appendChild(startInput);
+body.appendChild(document.createTextNode("End Date"));
+body.appendChild(endInput);
+showModal("Assign Lease", body, function() {
+if (!unitSelect.value) return;
+var unit = db.units.find(function(u) { return u.id === unitSelect.value; });
+if (unit) {
+unit.status = "occupied";
+updateRecord("units", unit);
+}
+addRecord("leases", {
+tenantId: tenantSelect.value,
+unitId: unitSelect.value,
+rent: Number(rentInput.value),
+deposit: Number(depositInput.value),
+start: startInput.value,
+end: endInput.value
+});
+renderLeases();
+});
+}
+function renderPayments() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var toolbar = document.createElement("div");
+toolbar.className = "toolbar";
+var title = document.createElement("h2");
+title.textContent = "Rent Payments";
+var right = document.createElement("div");
+right.className = "flex-row";
+var exportCsvBtn = document.createElement("button");
+exportCsvBtn.className = "secondary";
+exportCsvBtn.textContent = "Export CSV";
+exportCsvBtn.onclick = function() { exportPaymentsCSV(); };
+var addBtn = document.createElement("button");
+addBtn.textContent = "Record Payment";
+addBtn.onclick = function() { openPaymentModal(); };
+right.appendChild(exportCsvBtn);
+right.appendChild(addBtn);
+toolbar.appendChild(title);
+toolbar.appendChild(right);
+area.appendChild(toolbar);
+var headers = ["Date", "Tenant", "Month", "Amount", "Method", "Receipt", "Actions"];
+var rows = db.payments.map(function(p) {
+var tenant = db.tenants.find(function(t) { return t.id === p.tenantId; });
+var receiptBtn = document.createElement("button");
+receiptBtn.className = "secondary";
+receiptBtn.textContent = "Receipt";
+receiptBtn.onclick = function() { openReceiptModal(p); };
+var delBtn = document.createElement("button");
+delBtn.className = "danger";
+delBtn.textContent = "Delete";
+delBtn.onclick = function() {
+showConfirm("Delete payment record?", function() {
+removeRecord("payments", p.id);
+renderPayments();
+});
+};
+var actions = document.createElement("div");
+actions.className = "flex-row";
+actions.appendChild(receiptBtn);
+actions.appendChild(delBtn);
+return [
+formatDate(p.date),
+tenant ? tenant.name : "Unknown",
+p.month,
+formatMoney(p.amount),
+p.method,
+receiptBtn,
+actions
+];
+});
+area.appendChild(buildTable(headers, rows));
+}
+function openPaymentModal() {
+var body = document.createElement("div");
+var tenantSelect = document.createElement("select");
+db.tenants.forEach(function(t) {
+var opt = document.createElement("option");
+opt.value = t.id;
+opt.textContent = t.name;
+tenantSelect.appendChild(opt);
+});
+var amountInput = document.createElement("input");
+amountInput.type = "number";
+tenantSelect.onchange = function() {
+var lease = db.leases.find(function(l) { return l.tenantId === tenantSelect.value; });
+if (lease) amountInput.value = lease.rent;
+};
+var initialLease = db.leases.find(function(l) { return l.tenantId === db.tenants[0].id; });
+if (initialLease) amountInput.value = initialLease.rent;
+var dateInput = document.createElement("input");
+dateInput.type = "date";
+dateInput.value = new Date().toISOString().split("T")[0];
+var monthInput = document.createElement("input");
+monthInput.type = "month";
+monthInput.value = new Date().toISOString().slice(0, 7);
+var methodSelect = document.createElement("select");
+["cash", "mobile money", "bank"].forEach(function(m) {
+var opt = document.createElement("option");
+opt.value = m;
+opt.textContent = m;
+methodSelect.appendChild(opt);
+});
+body.appendChild(document.createTextNode("Tenant"));
+body.appendChild(tenantSelect);
+body.appendChild(document.createTextNode("Amount"));
+body.appendChild(amountInput);
+body.appendChild(document.createTextNode("Date"));
+body.appendChild(dateInput);
+body.appendChild(document.createTextNode("Month Covered"));
+body.appendChild(monthInput);
+body.appendChild(document.createTextNode("Method"));
+body.appendChild(methodSelect);
+showModal("Record Payment", body, function() {
+if (!amountInput.value) return;
+addRecord("payments", {
+tenantId: tenantSelect.value,
+amount: Number(amountInput.value),
+date: dateInput.value,
+month: monthInput.value,
+method: methodSelect.value
+});
+renderPayments();
+});
+}
+function openReceiptModal(payment) {
+var body = document.createElement("div");
+var printWrap = document.createElement("div");
+printWrap.id = "print-section";
+printWrap.style.padding = "20px";
+var tenant = db.tenants.find(function(t) { return t.id === payment.tenantId; });
+var h2 = document.createElement("h2");
+h2.textContent = "RENT RECEIPT";
+var p1 = document.createElement("p");
+p1.textContent = "Date: " + formatDate(payment.date);
+var p2 = document.createElement("p");
+p2.textContent = "Tenant: " + (tenant ? tenant.name : "Unknown");
+var p3 = document.createElement("p");
+p3.textContent = "Month Covered: " + payment.month;
+var p4 = document.createElement("p");
+p4.textContent = "Amount Paid: " + formatMoney(payment.amount);
+var p5 = document.createElement("p");
+p5.textContent = "Payment Method: " + payment.method;
+printWrap.appendChild(h2);
+printWrap.appendChild(p1);
+printWrap.appendChild(p2);
+printWrap.appendChild(p3);
+printWrap.appendChild(p4);
+printWrap.appendChild(p5);
+body.appendChild(printWrap);
+var printBtn = document.createElement("button");
+printBtn.textContent = "Print Receipt";
+printBtn.onclick = function() { window.print(); };
+body.appendChild(printBtn);
+showModal("Receipt", body);
+}
+function exportPaymentsCSV() {
+var csv = "Date,Tenant,Month,Amount,Method\n";
+db.payments.forEach(function(p) {
+var tenant = db.tenants.find(function(t) { return t.id === p.tenantId; });
+var name = tenant ? tenant.name : "Unknown";
+csv += p.date + "," + name + "," + p.month + "," + p.amount + "," + p.method + "\n";
+});
+var blob = new Blob([csv], { type: "text/csv" });
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = "payments.csv";
+a.click();
+}
+function renderOverdue() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var toolbar = document.createElement("div");
+toolbar.className = "toolbar";
+var title = document.createElement("h2");
+title.textContent = "Overdue Rent";
+toolbar.appendChild(title);
+area.appendChild(toolbar);
+var currentMonth = new Date().toISOString().slice(0, 7);
+var overdueList = [];
+db.leases.forEach(function(l) {
+var tenant = db.tenants.find(function(t) { return t.id === l.tenantId; });
+var payments = db.payments.filter(function(p) {
+return p.tenantId === l.tenantId && p.month === currentMonth;
+});
+var paid = payments.reduce(function(acc, p) { return acc + p.amount; }, 0);
+if (paid < l.rent) {
+var owed = l.rent - paid;
+overdueList.push({ tenant: tenant, owed: owed, rent: l.rent, paid: paid });
+}
+});
+var headers = ["Tenant", "Phone", "Monthly Rent", "Paid", "Amount Owed", "Reminder"];
+var rows = overdueList.map(function(item) {
+var msg = "Dear " + item.tenant.name + ", this is a friendly reminder that you owe " + formatMoney(item.owed) + " for rent this month. Please pay promptly.";
+var reminderBtn = document.createElement("button");
+reminderBtn.textContent = "Copy Reminder";
+reminderBtn.onclick = function() {
+navigator.clipboard.writeText(msg);
+showToast("Reminder copied to clipboard");
+};
+return [
+item.tenant.name,
+item.tenant.phone,
+formatMoney(item.rent),
+formatMoney(item.paid),
+formatMoney(item.owed),
+reminderBtn
+];
+});
+area.appendChild(buildTable(headers, rows));
+}
+function renderExpenses() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var toolbar = document.createElement("div");
+toolbar.className = "toolbar";
+var title = document.createElement("h2");
+title.textContent = "Property Expenses";
+var addBtn = document.createElement("button");
+addBtn.textContent = "Add Expense";
+addBtn.onclick = function() { openExpenseModal(); };
+toolbar.appendChild(title);
+toolbar.appendChild(addBtn);
+area.appendChild(toolbar);
+var headers = ["Date", "Property", "Description", "Amount", "Actions"];
+var rows = db.expenses.map(function(e) {
+var prop = db.properties.find(function(p) { return p.id === e.propertyId; });
+var delBtn = document.createElement("button");
+delBtn.className = "danger";
+delBtn.textContent = "Delete";
+delBtn.onclick = function() {
+showConfirm("Delete expense?", function() {
+removeRecord("expenses", e.id);
+renderExpenses();
+});
+};
+return [
+formatDate(e.date),
+prop ? prop.name : "Unknown",
+e.description,
+formatMoney(e.amount),
+delBtn
+];
+});
+area.appendChild(buildTable(headers, rows));
+}
+function openExpenseModal() {
+var body = document.createElement("div");
+var propSelect = document.createElement("select");
+db.properties.forEach(function(p) {
+var opt = document.createElement("option");
+opt.value = p.id;
+opt.textContent = p.name;
+propSelect.appendChild(opt);
+});
+var descInput = document.createElement("input");
+var amountInput = document.createElement("input");
+amountInput.type = "number";
+var dateInput = document.createElement("input");
+dateInput.type = "date";
+dateInput.value = new Date().toISOString().split("T")[0];
+body.appendChild(document.createTextNode("Property"));
+body.appendChild(propSelect);
+body.appendChild(document.createTextNode("Description"));
+body.appendChild(descInput);
+body.appendChild(document.createTextNode("Amount"));
+body.appendChild(amountInput);
+body.appendChild(document.createTextNode("Date"));
+body.appendChild(dateInput);
+showModal("Add Expense", body, function() {
+if (!amountInput.value || !descInput.value) return;
+addRecord("expenses", {
+propertyId: propSelect.value,
+description: descInput.value,
+amount: Number(amountInput.value),
+date: dateInput.value
+});
+renderExpenses();
+});
+}
+function renderReports() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var toolbar = document.createElement("div");
+toolbar.className = "toolbar";
+var title = document.createElement("h2");
+title.textContent = "Financial Reports";
+var monthPicker = document.createElement("input");
+monthPicker.type = "month";
+monthPicker.className = "search-input";
+monthPicker.value = new Date().toISOString().slice(0, 7);
+monthPicker.onchange = function() { updateReportData(monthPicker.value); };
+toolbar.appendChild(title);
+toolbar.appendChild(monthPicker);
+area.appendChild(toolbar);
+var summaryCard = document.createElement("div");
+summaryCard.className = "card grid-4";
+summaryCard.id = "report-summary";
+area.appendChild(summaryCard);
+var chartCard = document.createElement("div");
+chartCard.className = "card";
+var ch4 = document.createElement("h4");
+ch4.textContent = "Collections per Month";
+chartCard.appendChild(ch4);
+var canvas = document.createElement("canvas");
+canvas.id = "chart-canvas";
+chartCard.appendChild(canvas);
+area.appendChild(chartCard);
+updateReportData(monthPicker.value);
+}
+function updateReportData(month) {
+var summary = document.getElementById("report-summary");
+summary.innerHTML = "";
+var expected = 0;
+db.leases.forEach(function(l) { expected += l.rent; });
+var collected = 0;
+db.payments.filter(function(p) { return p.month === month; }).forEach(function(p) {
+collected += p.amount;
+});
+var expenses = 0;
+db.expenses.filter(function(e) { return e.date.startsWith(month); }).forEach(function(e) {
+expenses += e.amount;
+});
+var net = collected - expenses;
+var items = [
+{ title: "Rent Expected", value: formatMoney(expected) },
+{ title: "Rent Collected", value: formatMoney(collected) },
+{ title: "Expenses", value: formatMoney(expenses) },
+{ title: "Net Income", value: formatMoney(net) }
+];
+items.forEach(function(it) {
+var div = document.createElement("div");
+div.className = "stat-card";
+var t = document.createElement("div");
+t.className = "stat-title";
+t.textContent = it.title;
+var v = document.createElement("div");
+v.className = "stat-value";
+v.textContent = it.value;
+div.appendChild(t);
+div.appendChild(v);
+summary.appendChild(div);
+});
+drawChart();
+}
+function drawChart() {
+var canvas = document.getElementById("chart-canvas");
+if (!canvas) return;
+var ctx = canvas.getContext("2d");
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+var months = ["2023-10", "2023-11", "2023-12"];
+var data = months.map(function(m) {
+var sum = 0;
+db.payments.filter(function(p) { return p.month === m; }).forEach(function(p) {
+sum += p.amount;
+});
+return sum;
+});
+var max = Math.max.apply(null, data.concat([100]));
+var width = canvas.width;
+var height = canvas.height;
+var barWidth = width / months.length - 40;
+ctx.fillStyle = "#3b82f6";
+data.forEach(function(val, idx) {
+var barHeight = (val / max) * (height - 50);
+var x = idx * (width / months.length) + 20;
+var y = height - barHeight - 30;
+ctx.fillRect(x, y, barWidth, barHeight);
+ctx.fillStyle = "#f8fafc";
+ctx.font = "12px Arial";
+ctx.fillText(months[idx], x, height - 10);
+ctx.fillText(formatMoney(val), x, y - 5);
+ctx.fillStyle = "#3b82f6";
+});
+}
+function renderDashboard() {
+var area = document.getElementById("content-area");
+area.innerHTML = "";
+var title = document.createElement("h2");
+title.textContent = "Dashboard Overview";
+title.style.marginBottom = "20px";
+area.appendChild(title);
+var totalUnits = db.units.length;
+var occUnits = db.units.filter(function(u) { return u.status === "occupied"; }).length;
+var rate = totalUnits > 0 ? Math.round((occUnits / totalUnits) * 100) : 0;
+var currentMonth = new Date().toISOString().slice(0, 7);
+var collectedThisMonth = 0;
+db.payments.filter(function(p) { return p.month === currentMonth; }).forEach(function(p) {
+collectedThisMonth += p.amount;
+});
+var totalOwed = 0;
+db.leases.forEach(function(l) {
+var paid = db.payments.filter(function(p) {
+return p.tenantId === l.tenantId && p.month === currentMonth;
+}).reduce(function(acc, p) { return acc + p.amount; }, 0);
+if (paid < l.rent) totalOwed += (l.rent - paid);
+});
+var vacantCount = db.units.filter(function(u) { return u.status === "vacant"; }).length;
+var grid = document.createElement("div");
+grid.className = "grid-4";
+var stats = [
+{ title: "Occupancy Rate", value: rate + "%" },
+{ title: "Collected This Month", value: formatMoney(collectedThisMonth) },
+{ title: "Total Owed", value: formatMoney(totalOwed) },
+{ title: "Vacant Units", value: vacantCount }
+];
+stats.forEach(function(st) {
+var card = document.createElement("div");
+card.className = "stat-card";
+var t = document.createElement("div");
+t.className = "stat-title";
+t.textContent = st.title;
+var v = document.createElement("div");
+v.className = "stat-value";
+v.textContent = st.value;
+card.appendChild(t);
+card.appendChild(v);
+grid.appendChild(card);
+});
+area.appendChild(grid);
+var recentCard = document.createElement("div");
+recentCard.className = "card";
+var rh4 = document.createElement("h4");
+rh4.textContent = "Recent Payments";
+recentCard.appendChild(rh4);
+var recentPayments = db.payments.slice(-5).reverse();
+var headers = ["Date", "Tenant", "Amount", "Method"];
+var rows = recentPayments.map(function(p) {
+var tenant = db.tenants.find(function(t) { return t.id === p.tenantId; });
+return [formatDate(p.date), tenant ? tenant.name : "Unknown", formatMoney(p.amount), p.method];
+});
+recentCard.appendChild(buildTable(headers, rows));
+area.appendChild(recentCard);
+}
+var routes = [
+{ name: "Dashboard", render: renderDashboard },
+{ name: "Properties", render: renderProperties },
+{ name: "Tenants", render: renderTenants },
+{ name: "Leases", render: renderLeases },
+{ name: "Payments", render: renderPayments },
+{ name: "Overdue", render: renderOverdue },
+{ name: "Expenses", render: renderExpenses },
+{ name: "Reports", render: renderReports }
+];
+function initRouter() {
+var navList = document.getElementById("nav-list");
+routes.forEach(function(route, idx) {
+var li = document.createElement("li");
+li.className = "nav-item" + (idx === 0 ? " active" : "");
+li.textContent = route.name;
+li.onclick = function() {
+document.querySelectorAll(".nav-item").forEach(function(el) {
+el.classList.remove("active");
+});
+li.classList.add("active");
+document.getElementById("page-title").textContent = route.name;
+route.render();
+};
+navList.appendChild(li);
+});
+}
+function exportData() {
+var dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db));
+var a = document.createElement("a");
+a.href = dataStr;
+a.download = "rentaldesk_backup.json";
+a.click();
+}
+function importDataTrigger() {
+document.getElementById("import-file").click();
+}
+function importDataProcess(e) {
+var file = e.target.files[0];
+if (!file) return;
+var reader = new FileReader();
+reader.onload = function(evt) {
+try {
+db = JSON.parse(evt.target.result);
+saveStore();
+showToast("Data imported successfully");
+renderDashboard();
+} catch (err) {
+showToast("Invalid JSON file");
+}
+};
+reader.readAsText(file);
+}
+function resetData() {
+showConfirm("Reset all data to defaults?", function() {
+localStorage.removeItem("rentaldesk_db");
+seedData();
+renderDashboard();
+showToast("System reset");
+});
+}
+window.onload = function() {
+loadStore();
+initRouter();
+renderDashboard();
+};
+</script>
+</body>
+</html>
